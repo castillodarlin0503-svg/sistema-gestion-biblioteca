@@ -1,45 +1,42 @@
-from models.libro import Libro
+from data.biblioteca import libros, categorias
+from utils.operaciones import (
+    mostrar_disponibles,
+    buscar_por_paginas,
+    contar_libros,
+    promedio_paginas,
+    agregar_categoria
+)
 
-def promedio_paginas(libros: list[Libro]):
-    total_paginas = 0
-    for libro in libros:
-        total_paginas += libro["paginas"]
-    return total_paginas / len(libros)
+while True:
+    print("\n== BIBLIOTECA ==")
+    print("1. Ver libros disponibles")
+    print("2. Buscar libros cortos (menos de 400 paginas)")
+    print("3. Ver estadísticas")
+    print("4. Agregar categoria")
+    print("5. Salir")
 
+    opcion = input("Elige una opcion: ")
 
-def contar_libros(libros: list[Libro]):
-    return len(libros)
+    if opcion == "1":
+        mostrar_disponibles(libros)
 
+    elif opcion == "2":
+        buscar_por_paginas(libros, 400)
 
-def mostrar_disponibles(lista_libros: list[Libro]):
-    print("\n📚 Libros disponibles:")
-    encontrados = False
+    elif opcion == "3":
+        total = contar_libros(libros)
+        promedio = promedio_paginas(libros)
 
-    for libro in lista_libros:
-        if libro["disponible"]:
-            print(f"- {libro['titulo']} ({libro['paginas']} páginas)")
-            encontrados = True
+        print(f"\n Total de libros: {total}")
+        print(f"Promedio de paginas: {promedio:.2f}")
 
-    if not encontrados:
-        print("No hay libros disponibles.")
+    elif opcion == "4":
+        nueva = input("Ingrese la nueva categoria: ")
+        agregar_categoria(categorias, nueva)
 
+    elif opcion == "5":
+        print("Saliendo del sistema...")
+        break
 
-def buscar_por_paginas(lista_libros: list[Libro], max_paginas: int):
-    print(f"\n📖 Libros con menos de {max_paginas} páginas:")
-    encontrados = False
-
-    for libro in lista_libros:
-        if libro["paginas"] < max_paginas:
-            print(f"- {libro['titulo']} ({libro['paginas']} páginas)")
-            encontrados = True
-
-    if not encontrados:
-        print("No se encontraron libros.")
-
-
-def agregar_categoria(set_categorias: set[str], nueva_categoria: str):
-    if nueva_categoria in set_categorias:
-        print("⚠ Esa categoría ya existe.")
     else:
-        set_categorias.add(nueva_categoria)
-        print(f"✅ Categoría '{nueva_categoria}' agregada correctamente.")
+        print("Opcion invalida.")
